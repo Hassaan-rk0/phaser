@@ -785,16 +785,19 @@ var Camera = new Class({
                         target.height += d * 2;
                         target.scrollX -= d;
                         target.scrollY -= d;
-                        return padding;
+                        return true;
                     }
                     case 'x':
                     case 'y':
                     case 'scrollX':
-                    case 'scrollY': return target[prop] = value - data.padding;
+                    case 'scrollY': target[prop] = value - data.padding; break;
                     case 'width':
-                    case 'height': return target[prop] = value + data.padding * 2;
-                    default: return target[prop] = value;
+                    case 'height': target[prop] = value + data.padding * 2; break;
+                    default: target[prop] = value;
                 }
+
+                //  A falsy result makes the assignment throw in strict mode
+                return true;
             }
         };
 

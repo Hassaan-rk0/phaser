@@ -232,4 +232,22 @@ describe('Camera', function ()
             expect(camera.matrix.getX(target.x, target.y)).toBeCloseTo(400, 3);
         });
     });
+
+    describe('getPaddingWrapper', function ()
+    {
+        it('should not throw in strict mode when there is no padding or a value is set to zero', function ()
+        {
+            'use strict';
+
+            var camera = new Camera(0, 0, 200, 200);
+            var proxy = camera.getPaddingWrapper();
+
+            proxy.scrollX = 0;
+            proxy.visible = false;
+            proxy.padding = 0;
+
+            expect(camera.scrollX).toBe(0);
+            expect(camera.visible).toBe(false);
+        });
+    });
 });
