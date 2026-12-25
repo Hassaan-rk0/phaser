@@ -956,6 +956,7 @@ var Camera = new Class({
     {
         this.rotateToEffect.reset();
         this.panEffect.reset();
+        this.zoomEffect.reset();
         this.shakeEffect.reset();
         this.flashEffect.reset();
         this.fadeEffect.reset();

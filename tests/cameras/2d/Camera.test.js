@@ -250,4 +250,30 @@ describe('Camera', function ()
             expect(camera.visible).toBe(false);
         });
     });
+
+    describe('resetFX', function ()
+    {
+        var helper = require('../../helper');
+        var scene;
+
+        beforeEach(async function ()
+        {
+            scene = await helper.createGame();
+        });
+
+        afterEach(function ()
+        {
+            helper.destroyGame();
+        });
+
+        it('should stop a running zoom effect', function ()
+        {
+            var camera = scene.cameras.main;
+
+            camera.zoomTo(2, 1000);
+            camera.resetFX();
+
+            expect(camera.zoomEffect.isRunning).toBe(false);
+        });
+    });
 });
