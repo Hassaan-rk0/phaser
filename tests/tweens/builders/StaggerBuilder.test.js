@@ -374,4 +374,28 @@ describe('Phaser.Tweens.Builders.StaggerBuilder', function ()
             expect(fn(null, null, null, 0)).toBe(0);
         });
     });
+
+    describe('a single target', function ()
+    {
+        it('should start a range at its first value', function ()
+        {
+            var stagger = StaggerBuilder([ 100, 500 ]);
+
+            expect(stagger({}, 'delay', 0, 0, 1)).toBe(100);
+        });
+
+        it('should return a number for a 1x1 grid', function ()
+        {
+            var stagger = StaggerBuilder([ 100, 500 ], { grid: [ 1, 1 ] });
+
+            expect(stagger({}, 'delay', 0, 0, 1)).toBe(100);
+        });
+
+        it('should return a number for a plain value with an ease', function ()
+        {
+            var stagger = StaggerBuilder(100, { ease: 'Sine.easeIn' });
+
+            expect(stagger({}, 'delay', 0, 0, 1)).toBeCloseTo(0);
+        });
+    });
 });

@@ -130,6 +130,9 @@ var StaggerBuilder = function (value, options)
         }
     }
 
+    //  A 1x1 grid has no distance to divide by
+    if (gridMax === 0) { gridMax = 1; }
+
     var easeFunction = (ease) ? GetEaseFunction(ease) : null;
 
     if (grid)
@@ -179,6 +182,9 @@ var StaggerBuilder = function (value, options)
             //  zero offset
             total--;
 
+            //  A single target has no spread to divide by
+            var divisor = total || 1;
+
             var fromIndex;
 
             if (fromFirst)
@@ -206,16 +212,16 @@ var StaggerBuilder = function (value, options)
 
                 if (fromCenter)
                 {
-                    spacing = ((value2 - value1) / total) * (fromIndex * 2);
+                    spacing = ((value2 - value1) / divisor) * (fromIndex * 2);
                 }
                 else
                 {
-                    spacing = ((value2 - value1) / total) * fromIndex;
+                    spacing = ((value2 - value1) / divisor) * fromIndex;
                 }
 
                 if (easeFunction)
                 {
-                    output = spacing * easeFunction(fromIndex / total);
+                    output = spacing * easeFunction(fromIndex / divisor);
                 }
                 else
                 {
@@ -224,7 +230,7 @@ var StaggerBuilder = function (value, options)
             }
             else if (easeFunction)
             {
-                output = (total * maxValue) * easeFunction(fromIndex / total);
+                output = (total * maxValue) * easeFunction(fromIndex / divisor);
             }
             else
             {
