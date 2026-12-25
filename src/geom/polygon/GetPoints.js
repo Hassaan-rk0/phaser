@@ -59,7 +59,8 @@ var GetPoints = function (polygon, quantity, stepRate, out)
                 continue;
             }
 
-            var point = line.getPoint((position - accumulatedPerimeter) / length);
+            //  A repeated point makes a line with no length, so avoid dividing by zero
+            var point = line.getPoint((length > 0) ? (position - accumulatedPerimeter) / length : 0);
             out.push(point);
 
             break;

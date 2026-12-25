@@ -169,6 +169,30 @@ describe('Phaser.Geom.Polygon.GetPoints', function ()
         expect(result.length).toBe(2);
     });
 
+    it('should return valid points when the polygon starts with a repeated point', function ()
+    {
+        var polygon = { points: [ { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 100 } ] };
+        var result = GetPoints(polygon, 4);
+
+        expect(result.length).toBe(4);
+        expect(result[0].x).toBeCloseTo(0);
+        expect(result[0].y).toBeCloseTo(0);
+        expect(result[1].x).toBeCloseTo(100);
+        expect(result[1].y).toBeCloseTo(0);
+    });
+
+    it('should return the repeated point when every point of the polygon is the same', function ()
+    {
+        var polygon = { points: [ { x: 5, y: 7 }, { x: 5, y: 7 }, { x: 5, y: 7 } ] };
+        var result = GetPoints(polygon, 2);
+
+        expect(result.length).toBe(2);
+        expect(result[0].x).toBe(5);
+        expect(result[0].y).toBe(7);
+        expect(result[1].x).toBe(5);
+        expect(result[1].y).toBe(7);
+    });
+
     it('should return points on the perimeter boundary for edge fractions', function ()
     {
         var polygon = makeSquare(100);
