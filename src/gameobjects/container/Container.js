@@ -505,7 +505,7 @@ var Container = new Class({
 
         tempMatrix.invert();
 
-        tempMatrix.transformPoint(source.x, source.y, output);
+        tempMatrix.transformPoint(output.x, output.y, output);
 
         return output;
     },
