@@ -156,7 +156,7 @@ var TweenBuilder = function (parent, config, defaults)
                 GetBoolean(value, 'flipX', flipX),
                 GetBoolean(value, 'flipY', flipY),
                 interpolationFunc,
-                (interpolationFunc) ? value : null
+                (interpolationFunc) ? GetFastValue(value, 'value', value) : null
             );
         }
     };
