@@ -2515,4 +2515,44 @@ describe('AnimationState', function ()
         });
     });
 
+    describe('startFrame past the last frame', function ()
+    {
+        var scene;
+        var sprite;
+
+        beforeEach(async function ()
+        {
+            scene = await helper.createGame();
+
+            var texture = scene.textures.get('__DEFAULT');
+
+            texture.add('a', 0, 0, 0, 8, 8);
+            texture.add('b', 0, 8, 0, 8, 8);
+            texture.add('c', 0, 16, 0, 8, 8);
+
+            scene.anims.create({
+                key: 'walk',
+                frames: [
+                    { key: '__DEFAULT', frame: 'a' },
+                    { key: '__DEFAULT', frame: 'b' },
+                    { key: '__DEFAULT', frame: 'c' }
+                ],
+                frameRate: 10
+            });
+
+            sprite = scene.add.sprite(0, 0, '__DEFAULT');
+        });
+
+        afterEach(function ()
+        {
+            helper.destroyGame();
+        });
+
+        it('should start from the first frame when startFrame equals the frame count', function ()
+        {
+            sprite.play({ key: 'walk', startFrame: 3 });
+
+            expect(sprite.anims.currentFrame.textureFrame).toBe('a');
+        });
+    });
 });
