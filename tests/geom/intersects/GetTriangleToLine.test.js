@@ -1,6 +1,6 @@
 var GetTriangleToLine = require('../../../src/geom/intersects/GetTriangleToLine');
-var Triangle = require('../../../src/geom/Triangle');
-var Line = require('../../../src/geom/Line');
+var Triangle = require('../../../src/geom/triangle/Triangle');
+var Line = require('../../../src/geom/line/Line');
 var Vector2 = require('../../../src/math/Vector2');
 
 describe('Phaser.Geom.Intersects.GetTriangleToLine', function ()
