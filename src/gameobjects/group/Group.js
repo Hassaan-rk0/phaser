@@ -968,10 +968,8 @@ var Group = new Class({
                         break;
                     }
                 }
-                else
-                {
-                    gameObject = null;
-                }
+
+                gameObject = null;
 
                 next = iterator.next();
             }
@@ -993,10 +991,8 @@ var Group = new Class({
                         break;
                     }
                 }
-                else
-                {
-                    gameObject = null;
-                }
+
+                gameObject = null;
             }
         }
 
