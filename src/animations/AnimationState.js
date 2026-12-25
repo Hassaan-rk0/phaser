@@ -1352,7 +1352,10 @@ var AnimationState = new Class({
         this._pendingStopValue = 0;
         this._paused = false;
 
-        this.setCurrentFrame(anim.frames[0]);
+        //  A yoyo flips `forward`, so take the direction from how the animation was played
+        this.forward = !this.inReverse;
+
+        this.setCurrentFrame(this.forward ? anim.frames[0] : anim.getLastFrame());
 
         return this.parent;
     },
