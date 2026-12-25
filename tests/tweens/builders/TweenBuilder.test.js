@@ -502,4 +502,37 @@ describe('Phaser.Tweens.Builders.TweenBuilder', function ()
         expect(result.data[0].targetIndex).toBe(0);
         expect(result.data[1].targetIndex).toBe(1);
     });
+
+    describe('interpolation', function ()
+    {
+        var helper = require('../../helper');
+        var scene;
+
+        beforeEach(async function ()
+        {
+            scene = await helper.createGame();
+        });
+
+        afterEach(function ()
+        {
+            helper.destroyGame();
+        });
+
+        it('should interpolate an array given as the value of a property config', function ()
+        {
+            var target = { x: 0 };
+
+            var tween = scene.tweens.add({
+                targets: target,
+                x: { value: [ 0, 100, 50 ], interpolation: 'linear' },
+                duration: 1000
+            });
+
+            tween.seek(500);
+
+            //  Halfway through, x is at or just short of the middle value
+            expect(target.x).toBeGreaterThan(90);
+            expect(target.x).toBeLessThanOrEqual(100);
+        });
+    });
 });
