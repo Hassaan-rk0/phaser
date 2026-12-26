@@ -1209,4 +1209,18 @@ describe('Group, with real Sprites', function ()
             expect(a.anims.currentFrame.textureFrame).toBe('d');
         });
     });
+
+    describe('getFirstNth and getLastNth with too few matches', function ()
+    {
+        it('should return null', function ()
+        {
+            var group = new Group(scene);
+
+            group.add(createMockChild(true));
+            group.add(createMockChild(true));
+
+            expect(group.getFirstNth(5, true)).toBeNull();
+            expect(group.getLastNth(5, true)).toBeNull();
+        });
+    });
 });

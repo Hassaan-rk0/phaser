@@ -63,4 +63,19 @@ describe('Phaser.GameObjects.Container', function ()
             expect(container.list.length).toBe(0);
         });
     });
+
+    describe('pointToContainer', function ()
+    {
+        it('should apply the transforms of the parent Containers', function ()
+        {
+            var inner = scene.add.container(50, 50);
+
+            scene.add.container(100, 100, [ inner ]);
+
+            var point = inner.pointToContainer({ x: 150, y: 150 });
+
+            expect(point.x).toBeCloseTo(0);
+            expect(point.y).toBeCloseTo(0);
+        });
+    });
 });

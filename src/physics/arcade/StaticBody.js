@@ -5,10 +5,10 @@
  * @skills       npx skills add phaser.io
  */
 
-var CircleContains = require('../../geom/circle/Contains');
 var Class = require('../../utils/Class');
 var CollisionComponent = require('./components/Collision');
 var CONST = require('./const');
+var DistanceSquared = require('../../math/distance/DistanceSquared');
 var RectangleContains = require('../../geom/rectangle/Contains');
 var SetCollisionObject = require('./SetCollisionObject');
 var Vector2 = require('../../math/Vector2');
@@ -859,7 +859,12 @@ var StaticBody = new Class({
      */
     hitTest: function (x, y)
     {
-        return (this.isCircle) ? CircleContains(this, x, y) : RectangleContains(this, x, y);
+        if (this.isCircle)
+        {
+            return DistanceSquared(this.center.x, this.center.y, x, y) <= (this.radius * this.radius);
+        }
+
+        return RectangleContains(this, x, y);
     },
 
     /**

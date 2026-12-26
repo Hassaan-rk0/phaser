@@ -420,9 +420,10 @@ describe('StaticBody', function ()
 
             body.setCircle(50);
 
-            // CircleContains uses body.x/body.y (position.x/y) as the circle center
-            // A point at the body's position is distance 0 from that center, so inside
-            expect(body.hitTest(body.x, body.y)).toBe(true);
+            // The circle is centred on body.center, as it is for a dynamic Body
+            expect(body.hitTest(body.center.x, body.center.y)).toBe(true);
+            // The top-left corner of the bounding box is outside the circle
+            expect(body.hitTest(body.x, body.y)).toBe(false);
             // A point far outside the radius should not be inside
             expect(body.hitTest(body.x + 200, body.y + 200)).toBe(false);
         });

@@ -207,35 +207,22 @@ describe('Phaser.Tilemaps.Components.HexagonalCullTiles', function ()
         expect(result.length).toBe(100);
     });
 
-    it('should not override bounds when skipCull is true but scrollFactorX is not 1', function ()
+    it('should include every tile when scrollFactorX is not 1', function ()
     {
-        layer.tilemapLayer.skipCull = true;
         layer.tilemapLayer.scrollFactorX = 0.5;
-        layer.tilemapLayer.scrollFactorY = 1;
 
-        var smallCamera = makeCamera(0, 0, 64, 64);
-        var resultPartial = HexagonalCullTiles(layer, smallCamera);
+        var result = HexagonalCullTiles(layer, makeCamera(10000, 10000, 64, 64));
 
-        layer.tilemapLayer.scrollFactorX = 1;
-        var resultFull = HexagonalCullTiles(layer, smallCamera);
-
-        // With scrollFactorX != 1 the full-layer override is skipped
-        expect(resultFull.length).toBeGreaterThanOrEqual(resultPartial.length);
+        expect(result.length).toBe(layer.width * layer.height);
     });
 
-    it('should not override bounds when skipCull is true but scrollFactorY is not 1', function ()
+    it('should include every tile when scrollFactorY is not 1', function ()
     {
-        layer.tilemapLayer.skipCull = true;
-        layer.tilemapLayer.scrollFactorX = 1;
         layer.tilemapLayer.scrollFactorY = 0.5;
 
-        var smallCamera = makeCamera(0, 0, 64, 64);
-        var resultPartial = HexagonalCullTiles(layer, smallCamera);
+        var result = HexagonalCullTiles(layer, makeCamera(10000, 10000, 64, 64));
 
-        layer.tilemapLayer.scrollFactorY = 1;
-        var resultFull = HexagonalCullTiles(layer, smallCamera);
-
-        expect(resultFull.length).toBeGreaterThanOrEqual(resultPartial.length);
+        expect(result.length).toBe(layer.width * layer.height);
     });
 
     it('should update tilesDrawn on the tilemapLayer', function ()
